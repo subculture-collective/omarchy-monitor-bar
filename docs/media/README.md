@@ -4,7 +4,7 @@
 - `minimal-bar.png`: 1080 × 30 unretouched capture of the DP-3 bar.
 - `secondary-bar.png`: 1920 × 30 unretouched capture of the HDMI-A-1 bar.
 
-Captured on Kvant on October 5, 2026 UTC (October 4 in Chicago). The installed
+Captured on the development host on October 5, 2026 UTC (October 4 in Chicago). The installed
 configuration had DP-1 as the Full primary display and DP-3 and HDMI-A-1 as
 Minimal secondary displays. The captures use the host's active theme and
 workspace labels. No monitor settings were saved to prepare the media.
