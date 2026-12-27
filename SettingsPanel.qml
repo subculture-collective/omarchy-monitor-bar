@@ -288,7 +288,7 @@ Item {
   }
 
   function save() {
-    if (validationError || externalConflict || !shell || typeof shell.mutateShellConfig !== "function") return
+    if (validationError || externalConflict || !shell || typeof shell.mutateShellConfig !== "function") return false
     var savedMonitor = MonitorBarModel.normalizeConfig(clone(draft))
     var savedPosition = position
     var savedTransparent = transparent
@@ -301,7 +301,7 @@ Item {
         config.bar.transparent = savedTransparent
         config.bar[MonitorBarModel.CONFIG_KEY] = savedMonitor
       })
-      if (accepted === false) return
+      if (accepted === false) return false
     } finally {
       writingConfig = false
     }
@@ -310,6 +310,7 @@ Item {
     baselineSnapshot = snapshot()
     externalSnapshot = relevantShellSnapshot(currentConfig())
     refreshMonitors()
+    return true
   }
 
   function handleShellConfigChanged() {
@@ -413,7 +414,7 @@ Item {
 
   function saveAndClose() {
     if (validationError || externalConflict) return
-    save()
+    if (!save()) return
     closeConfirmOpen = false
     hidePanel()
   }

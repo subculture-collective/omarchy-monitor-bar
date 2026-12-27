@@ -101,3 +101,14 @@ context.shell.mutateShellConfig = () => false
 vm.runInNewContext(saveSource + ";save()", context)
 assert.equal(context.baselineSnapshot, "dirty")
 assert.equal(context.writingConfig, false)
+
+// Failed saves must preserve the close dialog and the draft.
+const closeSource = panel.match(/^  function saveAndClose\([^]*?^  }/m)[0]
+for (const accepted of [false, true]) {
+  const closing = {validationError: "", externalConflict: false, closeConfirmOpen: true,
+    hidden: false, save: () => accepted}
+  closing.hidePanel = () => { closing.hidden = true }
+  vm.runInNewContext(closeSource + ";saveAndClose()", closing)
+  assert.equal(closing.closeConfirmOpen, !accepted)
+  assert.equal(closing.hidden, accepted)
+}
